@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#10333b"><title>工厂里的 Python · 学习手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#18333c;font:16px/1.8 "Microsoft YaHei",sans-serif}header{background:#10333b;color:white}nav,main{max-width:1090px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:12px}nav strong{margin-right:auto;font-size:19px}button,select{font:inherit;cursor:pointer;border:0;border-radius:9px;background:#e6eeeb;color:#164c49;padding:7px 16px}button:hover,label:hover{outline:2px solid #36b29d}.on{background:#087566;color:white}nav button{background:#254851;color:white}nav .on{background:#a6efcf;color:#123d38}main{align-items:start;gap:24px;margin-top:14px}aside{width:246px;flex:none}aside button{display:block;width:100%;text-align:left;background:transparent;font-size:14px;padding:6px 10px}article{min-width:0;flex:1}section,details{background:white;border:1px solid #dde6e2;padding:20px 26px;border-radius:15px;margin-bottom:16px}small,.muted{font-size:14px;color:#536d73}b,summary{color:#096c60}h1,h2,p{margin:0 0 12px}h1{font-size:27px}h2{font-size:19px}pre,textarea{display:block;width:100%;border-radius:10px;padding:16px;background:#122f39;color:#dcf9ed;overflow:auto;font:16px/1.65 Consolas,monospace;tab-size:4}textarea{height:220px;resize:vertical;border:0}summary{cursor:pointer;font-weight:bold}section details{padding:10px 14px;margin:10px 0}label{display:block;background:#f3f7f6;padding:7px 12px;margin:7px 0;border-radius:7px}input{accent-color:#077668}progress{width:95%;accent-color:#078475}footer{display:flex;justify-content:space-between;gap:6px;margin-bottom:40px}.tip{background:#e1f4eb;border:none}.wrong{color:#a54316}.right{color:#087566}select{display:none}button:disabled{opacity:.4}#status{font-size:13px} @media(max-width:760px){main{display:block;padding:12px;margin:0}aside{width:auto}aside div{display:none}select{display:block;width:100%;margin:10px 0}section,details{padding:15px}nav{padding:10px;gap:6px}nav strong{font-size:16px}button{padding:6px 10px}h1{font-size:23px}pre{font-size:14px}}
+
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+header{padding-top:env(safe-area-inset-top)}nav{justify-content:space-between}nav strong{font-size:18px}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;padding:8px 14px calc(8px + env(safe-area-inset-bottom));gap:8px;background:white;z-index:5;box-shadow:0 -4px 18px #10333b12}
+#tabs button{flex:1;font-weight:bold}
+button,select,label,summary{min-height:46px;font-size:16px;touch-action:manipulation}
+summary{line-height:1.5;padding:10px 0}input[type=radio],input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+select{color:#113d41;font-weight:bold}article,aside,section{overflow-wrap:anywhere}pre{font-size:14px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#stats{width:min(94vw,540px);max-height:82dvh;overflow:auto;border:0;border-radius:20px;padding:18px;color:#163641}
+#stats::backdrop{background:#0b2f39aa}#stats button{margin:5px 2px}#stats p{font-size:14px}#stats table{width:100%;text-align:left;font-size:14px}td{border-bottom:1px solid #dde6e2;padding:6px 0}
+#resume{background:#d8f2e8;border-radius:10px;padding:9px 12px;font-size:14px;margin:8px 0}
+#resume:empty{display:none}#status{display:block}textarea{font-size:16px;scroll-margin-bottom:130px}
+@media(max-width:760px){main{padding:12px max(14px,env(safe-area-inset-left)) 0 max(14px,env(safe-area-inset-right))}progress{display:block;width:100%;height:9px}aside{margin-bottom:12px}section{padding:16px}h1{font-size:25px}footer button{font-size:14px}nav{padding:10px 16px}}
+</style>
+<header><nav><strong>工厂里的 Python</strong></nav></header><div id=tabs><button id=l onclick="go(i,0)">学习</button><button id=t onclick="go(i,1)">测试</button><button onclick="records()">记录</button></div><dialog id=stats></dialog><noscript>当前预览无法运行课程，请使用支持 JavaScript 和本地存储的浏览器打开网页版。</noscript>
+<main><aside id=side></aside><article id=app></article></main>
+<script>
+const D=[["变量与库存计算","变量名可以重新绑定。qty = 100 后再写 qty = \"100\"，新值就是字符串。a = 10 后执行 b = a，再给 a 赋新值，b 仍为 10。变量名可含字母、数字和下划线，不能以数字开头，也要避开 class 等关键字。","code = \"00001258\"\nstock = 1500\nfrozen = 100\nallocated = 200\navailable = stock - frozen - allocated\nprint(f\"{code} 可用 {available} 件\")\nprint(f\"库存金额 {stock * 25.68:,.2f}\")\nprint(f\"覆盖率 {available / 1000:.2%}\")","00001258 可用 1200 件\n库存金额 38,520.00\n覆盖率 120.00%","已假设冻结量与已分配量互不重叠，需求大于零。金额展示用浮点数练习，财务核算应按制度选用 Decimal 和舍入规则。","打印 \"12\" * 3 得到什么？","121212","36","报错","字符串乘整数表示重复。先 int(\"12\") 再乘 3 才得到 36。"],["条件判断","按顺序检查 if、elif、else，只有第一个满足条件的分支会执行。用 == 比较，= 赋值。and 要求同时满足，or 要求至少一项满足，not 取反。用四个空格缩进。","qty = 15\nneed = 20\nif need <= 0:\n    print(\"核对需求\")\nelif qty >= need:\n    print(\"齐套\")\nelse:\n    print(f\"缺 {need - qty} 件\")","缺 5 件","把 qty 改为 20，等于需求也应齐套。计算比例前先判断分母。","qty 和 need 都为 0 时输出什么？","核对需求","齐套","缺 0 件","第一个条件成立后就跳过剩余分支。"],["批量处理订单","for 逐项取值。continue 跳过本轮，break 结束整个循环。while 在条件为真时重复，记得更新控制变量。","total = 0\nfor qty in [20, 0, 35]:\n    if qty <= 0:\n        continue\n    total += qty\nprint(total)\nwhile total >= 24:\n    total -= 24\nprint(total)","55\n7","这里循环扣箱只为练习 while。生产代码可直接用 divmod(total, 24)。","range(1, 4) 生成哪些数？","1、2、3","1、2、3、4","0、1、2、3","range 包含起点，排除终点。"],["列表与共享引用","列表用方括号表示，从 0 开始编号。append 在末尾追加，切片 [起点:终点] 不含终点。赋值共享同一个列表，copy() 只复制外层。","a = [10, 20, 30]\nb = a\nc = a.copy()\na[0] = 100\nb.append(40)\nprint(a)\nprint(c[:2])","[100, 20, 30, 40]\n[10, 20]","修改元素与重新赋值不同。若执行 b = []，只会让 b 指向新列表。","示例中 b[0] 的值是多少？","100","10","40","a 和 b 引用同一个列表。"],["字典与主数据","字典按键查值。明确必填的字段可用方括号访问，选填字段可用 get。通过键赋值能新增或更新字段。","item = {\"code\": \"001\", \"qty\": 0}\nitem[\"plant\"] = \"A\"\nprint(item[\"code\"])\nprint(item.get(\"qty\"))\nprint(item.get(\"date\"))","001\n0\nNone","缺失日期与库存为零含义不同。用 is None 检查缺失，避免把 0 也当成缺失。","item.get(\"qty\", 99) 返回什么？","0","99","None","仅当键不存在时才返回默认值。"],["元组与集合","元组适合表示固定的组合键。集合 set 自动去重，可以做差集和交集。集合不保留重复次数，不能直接用于核对数量。","key = (\"A\", \"001\")\nsap = {\"001\", \"002\", \"003\"}\nwms = {\"002\", \"003\"}\nprint(key[0])\nprint(sorted(sap - wms))","A\n['001']","比较两个系统的物料范围时，需要约定工厂、仓库和批次等维度。","哪个表达式能找出两个系统都有的编码？","sap & wms","sap - wms","sap ^ wms","& 求交集，^ 求只存在于一边的项。"],["编码标准化","strip 去除首尾空白，upper 转大写，zfill 从左侧补零。字符串不可变，方法会返回新字符串。","raw = \" 1258 \"\ncode = raw.strip().zfill(8)\nprint(code)\nprint(len(code))","00001258\n8","只有业务明确约定八位编码时才补零。超长编码需另外校验。","执行 raw.strip() 但不接收返回值，raw 会怎样？","保持原样","去掉空白","变为整数","字符串方法不会原地修改原值。"],["函数与业务规则","def 定义函数，参数接收输入，return 返回结果并结束函数。把计算和打印分开，方便后续测试和复用。","def shortage(need, stock=0):\n    return max(need - stock, 0)\n\nprint(shortage(80, 50))\nprint(shortage(20, 60))","30\n0","缺口按非负数展示，结余则可为负。先确定指标定义再命名函数。","shortage(10) 的结果是多少？","10","0","报错","省略 stock 时使用默认值 0。"],["模块与第三方库","import 导入模块。标准库随 Python 提供，第三方包通常需安装。把自定义函数保存到 rules.py 后，可在同目录脚本中写 from rules import shortage。","import math\nfrom decimal import Decimal\n\nprint(math.ceil(25 / 12))\nprint(Decimal(\"1.25\") * 3)","3\n3.75","ceil 向上取整，适合计算需要准备的箱数。Decimal 从字符串创建能保留十进制输入。","math.ceil(24 / 12) 是多少？","2","3","1","恰好整除时无需额外箱子。"],["文件与 JSON","with 在代码块结束时关闭文件。json.dumps 把对象转成文本，loads 反向解析。CSV 可用 csv.DictReader 按列名取值，数量列通常需显式转换。","import json\nrow = {\"code\": \"001\", \"qty\": 8}\ntext = json.dumps(row)\nprint(json.loads(text)[\"code\"])\nwith open(\"report.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(text)","001","真实运行时会在当前目录创建或覆盖 report.txt。用 x 模式可拒绝覆盖已有文件。","哪个函数将 JSON 文本解析为 Python 对象？","json.loads","json.dumps","print","loads 负责从字符串读取。"],["异常处理与调试","把可能失败的转换放在 try 中，捕获预期的异常类型。定位问题时先看报错最后一行和行号，再检查变量的值与类型。","for raw in [\"80\", \"待核对\"]:\n    try:\n        qty = int(raw)\n    except ValueError:\n        print(\"异常值\", raw)\n        continue\n    print(qty)","80\n异常值 待核对","保留异常记录，避免静默填零。若输入为 None，int(None) 会触发 TypeError。","int(\"12.5\") 抛出什么？","ValueError","TypeError","不会报错","字符串形式不是合法整数，不能直接用 int 解析。"],["类与订单对象","class 描述一类对象。__init__ 初始化每个实例，self 代表当前实例。通过实例方法复用行为。","class Order:\n    def __init__(self, qty):\n        self.qty = qty\n\n    def gap(self, stock):\n        return max(0, self.qty - stock)\n\norder = Order(60)\nprint(order.gap(45))","15","不同订单各自保存数量，调用实例方法时 Python 自动传入 self。","Order(20).gap(25) 返回什么？","0","-5","5","订单需求小于库存，缺口为零。"],["综合复习","把转换、计算和验收分开。先预测结果，再用断言检查正常值、边界值与异常值。综合题在测试页。","def net(row):\n    return int(row[\"stock\"]) - int(row[\"need\"])\n\nrows = [{\"stock\":\"30\", \"need\":\"35\"},\n        {\"stock\":\"20\", \"need\":\"20\"}]\nresult = [net(r) for r in rows]\nassert result == [-5, 0]\nprint(result)","[-5, 0]","列表推导式相当于循环计算后逐项追加。assert 适合测试，生产输入校验需明确处理错误。","如果第一个 stock 改为 \"35\"，原断言会怎样？","触发 AssertionError","仍通过","触发 TypeError","结果变成 [0, 0]，与断言不符。"],["项目 · 物料齐套","按每件产品所需用量计算各物料能支持多少件成品，取最小值。假设单层 BOM、用量为正、库存已扣除占用。","bom = {\"A\": 2, \"B\": 3}\nstock = {\"A\": 24, \"B\": 29}\nlimits = []\nfor code, usage in bom.items():\n    limits.append(stock[code] // usage)\nprint(min(limits))","9","A 支持 12 件，B 支持 9 件。真实系统需区分缺数据和零库存，并处理多张工单抢占同一库存。","若 B 库存增加到 36，最多能做多少件？","12","18","36","两种物料都能支持 12 件。"]]
+const extra=[
+["哪些字段通常应作为字符串保存？","物料编码、采购单号、工号","仅物料编码","库存件数和单价","业务标识符要保留格式，尤其是前导零。"],
+["a = 17，b = 5。a ** 2 的值是？","289","25","34","** 表示乘方，底数是 a。"],
+["a = 10；b = a；a = 20。b 现在是多少？","10","20","None","重新绑定 a 不会改变 b。"],
+["int('10' + '20') 得到什么？","1020","30","报错","先拼接，再把整个字符串转为整数。"],
+["str(int('000123')) 结果是什么？","'123'","'000123'","123（整数）","转成整数时前导零已丢失。"],
+["qty = 100 后执行 qty = 12.5，类型是什么？","float","int","str","名称可以重新绑定到浮点数。"],
+["950 / 1200 使用 .2% 格式显示为什么？","79.17%","0.79%","79.16%","百分比格式先按百分数显示，再保留两位小数。"]]
+const tasks=[
+["09　包装箱计算 · 15 分","1586 件产品，每箱 24 件。用变量、整除、取余和 f-string 输出总量、箱容量、完整箱数、余数。",`qty = 1586
+capacity = 24
+print(f"共 {qty} 件，每箱 {capacity} 件")
+print(f"整箱 {qty // capacity} 箱，余 {qty % capacity} 件")
+# 自查：66 箱，余 2 件`],
+["10　库存分析 · 25 分","物料 00001258，库存 3500，冻结 200，已分配 500，在途 800，需求 4000，单价 15.65。冻结与已分配不重叠，在途按期到货。计算当前可用、预计可用、结余、账面金额（千分位两位小数）及预计覆盖率（两位百分比）。",`code = "00001258"
+stock, frozen, allocated = 3500, 200, 500
+incoming, need, price = 800, 4000, 15.65
+now = stock - frozen - allocated
+future = now + incoming
+print(f"{code} 可用 {now}，预计 {future}")
+print(f"结余 {future - need}")
+print(f"金额 {stock * price:,.2f}")
+print(f"覆盖率 {future / need:.2%}")
+# 2800、3600、-400、54,775.00、90.00%`],
+["11　程序纠错 · 10 分","stock_qty = '1000'，frozen_qty = '200'。解释直接相减会发生什么，并写出修正程序。",`# 字符串不支持减法，会触发 TypeError
+stock_qty = "1000"
+frozen_qty = "200"
+print(int(stock_qty) - int(frozen_qty))  # 800`],
+["12　代码规范 · 10 分","原代码 a = 1258，b = 1000，c = 12.56，d = b * c。原物料编码 00001258，b 为库存，c 为单价。改进命名、编码类型和输出。",`code = "00001258"
+stock_qty = 1000
+unit_price = 12.56
+amount = stock_qty * unit_price
+print(f"物料 {code}，库存金额 {amount:,.2f}")`]]
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let state={},key='factory_mobile_v2'
+try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+let i=state.i||0,test=state.page||0
+function save(){state.last=Date.now();try{localStorage.setItem(key,JSON.stringify(state));statusMsg('✓ 进度已保存到此浏览器')}catch{statusMsg('浏览器限制保存，请复制草稿留存')}}
+function statusMsg(s){document.getElementById('status').textContent=s}
+function go(n,p){remember();i=n;test=p;state.i=i;state.page=p;render();scrollTo(0,0);resumePage()}
+function questions(){return i===0?[D[0].slice(5),...extra]:i===12?D.slice(0,13).map(x=>x.slice(5)):[D[i].slice(5)]}
+function render(){
+let [name,desc,code,out,note]=D[i],num=n=>String(n+1).padStart(2,'0'),count=D.filter((_,n)=>state['done'+n]).length
+l.className=test?'':'on';t.className=test?'on':''
+side.innerHTML=`<b>基础篇　${count} / 14 课已学</b><progress max=14 value=${count}></progress><div>${D.map((x,n)=>`<button class="${i===n?'on':''}" onclick="go(${n},test)">${state['done'+n]?'✓':num(n)}　${x[0]}</button>`).join('')}</div><select aria-label="选择课程" onchange="go(+this.value,test)">${D.map((x,n)=>`<option value="${n}" ${i===n?'selected':''}>${num(n)} · ${x[0]}</option>`).join('')}</select><small id=status></small><p id=resume></p>`
+app.innerHTML=`<small>PYTHON　/　${test?'课后测试':'制造业实战'}　/　第 ${num(i)} 课</small><h1>${name}</h1>`+(test?quiz():`
+<section><h2>理解规则</h2><p>${esc(desc)}</p>${i===0?`<p>从 C 转到 Python，先记住三点：不用声明变量类型，行尾通常不写分号，用缩进划分代码块。# 后面是注释，print() 输出结果。</p>
+<b>类型速查</b><pre>100      int       整数
+12.5     float     浮点数
+"001"    str       字符串
+True     bool      布尔值
+None     NoneType  尚无值</pre>
+用 type(x) 查看类型。订单号、工号和物料编码通常存为字符串。None、0、"0"、"" 各有不同含义。
+<pre>17 / 5    # 3.4
+17 // 5   # 3，向下取整
+17 % 5    # 2，余数
+17 ** 2   # 289，乘方</pre>
+<b>错题回顾 · 上次笔试 33 / 40</b><p>"100" * 3 得到 "100100100"，而 int("100") * 3 得到 300。两个字符串用 + 拼接，不能直接相减。float("12.5") 可用，int("12.5") 会报错。</p>
+f-string 在引号前加 f，用花括号插入表达式。:,.2f 显示千分位和两位小数，:.2% 显示两位百分比。`:''}</section>
+<section><h2>读代码，预测输出</h2><pre>${esc(code)}</pre><details><summary>查看预期输出</summary><pre>${esc(out)}</pre></details><small>离线示例，无需安装 Python。输出已预先写好。</small></section>
+<section class=tip><b>现场应用</b><br>${esc(note)}</section>
+<section><label><input type=checkbox ${state['done'+i]?'checked':''} onchange="state['done'+i]=this.checked;render()"> 我已学完本课</label><button class=on onclick="go(i,1)">开始本课测试 →</button></section>
+<details><summary>基础篇之后学什么？</summary>② 数据处理 · Pandas、Excel、SQL，核对 SAP 与 WMS 库存。<br>③ 应用开发 · Streamlit、FastAPI、Git 和部署。<br>④ 大模型应用 · API、结构化输出、Skill、RAG、MCP 和评估，开发需求助手。<br>⑤ 智能决策 · 用 OR-Tools 学习物料分配与生产排程。</details>`)+`<footer><button ${i?'':'disabled'} onclick="go(i-1,test)">← 上一课</button><button onclick="go(i,1-test)">${test?'返回学习':'去测试'}</button><button ${i===13?'disabled':''} onclick="go(i+1,0)">下一课 →</button></footer>`
+save();if(test&&state['graded'+i])grade(true)}
+function quiz(){
+let qs=questions()
+return `<section class=tip>本次练习共 ${qs.length} 题，提交后显示解析。${i===0?'上次笔试 33/40 单独保留。下方还有第 9～12 题编程草稿区。':''}</section>`+qs.map(([q,a,b,c],n)=>`<section><h2>${n+1}. ${esc(q)}</h2>${[0,1,2].map(k=>{let v=(n*2+i+k+1)%3;return `<label><input type=radio name=q${n} value=${v} ${state['q'+i+'_'+n]===v?'checked':''} onchange="state['q'+i+'_'+${n}]=${v};clearGrade();save()"> ${esc([a,b,c][v])}</label>`}).join('')}<div class=feedback></div></section>`).join('')+`<section><button class=on onclick="grade()">提交并批改</button> <button onclick="retry()">重做选择题</button><div id=result aria-live=polite></div></section>
+${i===0?'<h2>独立编程 · 60 分自查</h2><p>这里可以写草稿，不执行代码或自动评分。写完再展开参考答案，或把代码发给我逐行批改。</p>'+tasks.map(([title,q,a],n)=>`<section><h2>${title}</h2>${q}<textarea spellcheck=false aria-label="${title}" placeholder="# 在这里写 Python 代码" oninput="state.d${n}=this.value;save()">${esc(state['d'+n]||'')}</textarea><details><summary>查看参考代码与自查要点</summary><pre>${esc(a)}</pre></details></section>`).join(''):''}`}
+function clearGrade(){state["graded"+i]=false;result.innerHTML='';document.querySelectorAll('.feedback').forEach(e=>e.innerHTML='')}
+function retry(){scrollTo(0,0);state["graded"+i]=false;questions().forEach((_,n)=>delete state['q'+i+'_'+n]);go(i,1)}
+function grade(replay=false){let score=0,qs=questions()
+document.querySelectorAll('.feedback').forEach((e,n)=>{let v=state['q'+i+'_'+n],q=qs[n];if(v===0)score++
+e.className='feedback '+(v===0?'right':'wrong')
+e.textContent=(v===0?'✓ 正确。':(v===undefined?'未作答':'答错了')+'，答案为 '+q[1]+'。')+q[4]})
+if(!replay&&!state['graded'+i]){
+state.history.push({n:i,s:score,total:qs.length,time:Date.now()});state['graded'+i]=true
+if(score===qs.length){state['done'+i]=true;render();return}
+save()}
+result.innerHTML='<b>答对 '+score+' / '+qs.length+' 题</b>　'+(score===qs.length?'本次全对！':'向上查看逐题解析。')}
+function remember(){state['y'+i+'_'+test]=Math.round(scrollY);save()}
+function resumePage(){let y=state['y'+i+'_'+test];if(y>80){let el=document.getElementById('resume');el.innerHTML='<button>回到上次阅读位置 ↓</button>';el.firstChild.onclick=()=>scrollTo(0,y)}}
+function date(t){return new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+function records(){
+remember()
+stats.innerHTML='<button style="float:right" onclick="stats.close()">关闭</button><h2>学习记录</h2><p>上次笔试 33 / 40 · 手机练习已提交 '+state.history.length+' 次<br>本课选择题全对时自动标记已学，也可手动调整。</p><table><tr><th>课程</th><th>次数</th><th>最近</th><th>最佳</th></tr>'+D.map((x,n)=>{
+let a=state.history.filter(r=>r.n===n),z=a[a.length-1]
+return '<tr><td><button style="font-size:13px;padding:4px" onclick="stats.close();go('+n+',0)">'+(state['done'+n]?'✓ ':'')+x[0]+'</button></td><td>'+a.length+'</td><td>'+(z?z.s+'/'+z.total:'—')+'</td><td>'+(z?Math.max(...a.map(r=>r.s))+'/'+z.total:'—')+'</td></tr>'}).join('')+'</table><h2>最近练习</h2>'+state.history.slice(-8).reverse().map(r=>'<p>'+date(r.time)+' · 第 '+(r.n+1)+' 课　'+r.s+'/'+r.total+'</p>').join('')+'<p>仅保存在当前浏览器，清除网站数据可能丢失。请定期备份到「文件」。恢复会替换当前记录。</p><button class=on onclick="backup()">导出备份</button><button onclick="document.getElementById(\'restore\').click()">恢复备份</button><input hidden id=restore type=file onchange="recover(this.files[0])">'
+stats.showModal()}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,state})],{type:'application/json'}));a.download='Python-progress-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+async function recover(f){if(!f)return;try{let b=JSON.parse(await f.text()),s=b.state,ok=n=>Number.isInteger(n)&&n>=0&&n<14
+if(b.version!==2||!ok(s.i)||![0,1].includes(s.page)||!Array.isArray(s.history)||!s.history.every(r=>ok(r.n)&&[r.s,r.total,r.time].every(Number.isFinite)))throw Error()
+if(confirm('用备份替换本机学习记录？')){stats.close();state=s;i=s.i;test=s.page;render();scrollTo(0,0);resumePage()}}catch{alert('无法读取，请选择本课程导出的 JSON 备份。')}}
+state.history=state.history||[];state.i=i;state.page=test
+let timer;window.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(remember,400)})
+window.addEventListener('pagehide',remember)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()})
+let startY=state['y'+i+'_'+test];render();if(startY>80)requestAnimationFrame(()=>scrollTo(0,startY))
+</script></html>
